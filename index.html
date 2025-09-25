@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Strategic Analysis Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+```
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: #000;
+        color: #fff;
+        line-height: 1.4;
+    }
+    
+    .dashboard {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 20px;
+    }
+    
+    .header {
+        text-align: center;
+        margin-bottom: 30px;
+        border-bottom: 2px solid #ff6600;
+        padding-bottom: 20px;
+    }
+    
+    .header h1 {
+        color: #ff6600;
+        font-size: 2.5em;
+        font-weight: bold;
+        margin-bottom: 10px;
+    }
+    
+    .subtitle {
+        color: #ccc;
+        font-size: 1.1em;
+    }
+    
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+        gap: 25px;
+        margin-bottom: 30px;
+    }
+    
+    .panel {
+        background: linear-gradient(135deg, #1a1a1a, #2a2a2a);
+        border: 1px solid #333;
+        border-radius: 8px;
+        padding: 20px;
+        box-shadow: 0 4px 15px rgba(255, 102, 0, 0.1);
+    }
+    
+    .panel h2 {
+        color: #ff6600;
+        font-size: 1.4em;
+        margin-bottom: 15px;
+        border-bottom: 1px solid #444;
+        padding-bottom: 8px;
+    }
+    
+    .cost-chart {
+        height: 200px;
+        position: relative;
+        margin: 20px 0;
+    }
+    
+    .bar {
+        position: absolute;
+        bottom: 0;
+        background: linear-gradient(180deg, #ff6600, #ff8833);
+        border-radius: 4px 4px 0 0;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        color: #fff;
+        font-weight: bold;
+        font-size: 0.9em;
+    }
+    
+    .bar-label {
+        position: absolute;
+        bottom: -25px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 0.8em;
+        color: #ccc;
+    }
+    
+    .flow-diagram {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin: 20px 0;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+    
+    .flow-box {
+        background: #333;
+        border: 2px solid #ff6600;
+        border-radius: 8px;
+        padding: 15px;
+        text-align: center;
+        min-width: 120px;
+        position: relative;
+    }
+    
+    .flow-arrow {
+        color: #ff6600;
+        font-size: 1.5em;
+        font-weight: bold;
+    }
+    
+    .mindmap {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .mindmap-node {
+        background: #2a2a2a;
+        border-left: 4px solid #ff6600;
+        padding: 12px;
+        border-radius: 0 8px 8px 0;
+    }
+    
+    .mindmap-node.level-2 {
+        margin-left: 20px;
+        border-left-color: #66ccff;
+    }
+    
+    .mindmap-node.level-3 {
+        margin-left: 40px;
+        border-left-color: #ffcc66;
+    }
+    
+    .scenario-tree {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .scenario {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        padding: 12px;
+        border-radius: 8px;
+    }
+    
+    .scenario.optimistic {
+        background: rgba(102, 204, 102, 0.2);
+        border: 1px solid #66cc66;
+    }
+    
+    .scenario.base {
+        background: rgba(255, 204, 102, 0.2);
+        border: 1px solid #ffcc66;
+    }
+    
+    .scenario.pessimistic {
+        background: rgba(255, 102, 102, 0.2);
+        border: 1px solid #ff6666;
+    }
+    
+    .metric {
+        font-size: 2em;
+        font-weight: bold;
+        color: #ff6600;
+        margin-right: 10px;
+    }
+    
+    .competitor-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 10px;
+        margin: 15px 0;
+    }
+    
+    .competitor {
+        background: #333;
+        border: 1px solid #666;
+        border-radius: 6px;
+        padding: 10px;
+        text-align: center;
+        font-size: 0.9em;
+    }
+    
+    .tech-stack {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin: 15px 0;
+    }
+    
+    .tech-item {
+        background: #444;
+        border: 1px solid #ff6600;
+        border-radius: 20px;
+        padding: 8px 15px;
+        font-size: 0.9em;
+    }
+    
+    .timeline {
+        position: relative;
+        margin: 20px 0;
+    }
+    
+    .timeline-item {
+        display: flex;
+        align-items: center;
+        margin: 10px 0;
+        padding-left: 30px;
+        position: relative;
+    }
+    
+    .timeline-item::before {
+        content: '';
+        position: absolute;
+        left: 10px;
+        width: 8px;
+        height: 8px;
+        background: #ff6600;
+        border-radius: 50%;
+    }
+    
+    .timeline-item::after {
+        content: '';
+        position: absolute;
+        left: 13px;
+        top: 15px;
+        width: 2px;
+        height: 30px;
+        background: #444;
+    }
+    
+    .timeline-item:last-child::after {
+        display: none;
+    }
+</style>
+```
+
+</head>
+<body>
+    <div class="dashboard">
+        <div class="header">
+            <h1>STRATEGIC ANALYSIS DASHBOARD</h1>
+            <div class="subtitle">Reconstructed Internal Discussion • Confidential Analysis</div>
+        </div>
+
+```
+    <div class="grid">
+        <!-- Cost Reduction Analysis -->
+        <div class="panel">
+            <h2>📊 Cost & HR Reduction Targets</h2>
+            <div class="cost-chart">
+                <div class="bar" style="left: 10%; width: 15%; height: 60%;">
+                    <span>25%</span>
+                    <div class="bar-label">HR Costs</div>
+                </div>
+                <div class="bar" style="left: 35%; width: 15%; height: 80%;">
+                    <span>35%</span>
+                    <div class="bar-label">Operations</div>
+                </div>
+                <div class="bar" style="left: 60%; width: 15%; height: 45%;">
+                    <span>18%</span>
+                    <div class="bar-label">Infrastructure</div>
+                </div>
+                <div class="bar" style="left: 85%; width: 15%; height: 90%;">
+                    <span>42%</span>
+                    <div class="bar-label">Total Target</div>
+                </div>
+            </div>
+            <div style="margin-top: 40px;">
+                <strong>Key Fragments:</strong><br>
+                • "25% reduction target"<br>
+                • "HR efficiency gains"<br>
+                • "Cost optimization layer"
+            </div>
+        </div>
+        
+        <!-- AI Implementation Flow -->
+        <div class="panel">
+            <h2>🧩 AI/ERP/RPA Integration Flow</h2>
+            <div class="flow-diagram">
+                <div class="flow-box">
+                    <strong>AI Core</strong><br>
+                    <small>GPT/OSS</small>
+                </div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-box">
+                    <strong>ERP Layer</strong><br>
+                    <small>Integration</small>
+                </div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-box">
+                    <strong>RPA</strong><br>
+                    <small>Automation</small>
+                </div>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item">Q1: AI Core Implementation</div>
+                <div class="timeline-item">Q2: ERP Integration Testing</div>
+                <div class="timeline-item">Q3: RPA Layer Deployment</div>
+                <div class="timeline-item">Q4: Full Stack Operation</div>
+            </div>
+        </div>
+        
+        <!-- Technology Stack -->
+        <div class="panel">
+            <h2>🔧 Palantir, GPT & Models Architecture</h2>
+            <div class="mindmap">
+                <div class="mindmap-node">
+                    <strong>Palantir Integration</strong>
+                </div>
+                <div class="mindmap-node level-2">
+                    Data Analytics Layer
+                </div>
+                <div class="mindmap-node level-2">
+                    Foundry Platform
+                </div>
+                <div class="mindmap-node">
+                    <strong>GPT Models</strong>
+                </div>
+                <div class="mindmap-node level-2">
+                    Custom Training Pipeline
+                </div>
+                <div class="mindmap-node level-2">
+                    API Integration
+                </div>
+                <div class="mindmap-node">
+                    <strong>OSS Components</strong>
+                </div>
+                <div class="mindmap-node level-2">
+                    Open Source Models
+                </div>
+                <div class="mindmap-node level-2">
+                    Custom Frameworks
+                </div>
+            </div>
+            <div class="tech-stack">
+                <div class="tech-item">Palantir</div>
+                <div class="tech-item">GPT-4</div>
+                <div class="tech-item">OSS Models</div>
+                <div class="tech-item">Custom APIs</div>
+                <div class="tech-item">Data Pipeline</div>
+            </div>
+        </div>
+        
+        <!-- Scenario Analysis -->
+        <div class="panel">
+            <h2>📈 Implementation Scenarios</h2>
+            <div class="scenario-tree">
+                <div class="scenario optimistic">
+                    <div class="metric">85%</div>
+                    <div>
+                        <strong>Optimistic Scenario</strong><br>
+                        Full AI integration success<br>
+                        <small>• 50% cost reduction achieved<br>• Complete automation layer</small>
+                    </div>
+                </div>
+                <div class="scenario base">
+                    <div class="metric">65%</div>
+                    <div>
+                        <strong>Base Case Scenario</strong><br>
+                        Moderate success with delays<br>
+                        <small>• 35% cost reduction<br>• Partial automation</small>
+                    </div>
+                </div>
+                <div class="scenario pessimistic">
+                    <div class="metric">35%</div>
+                    <div>
+                        <strong>Pessimistic Scenario</strong><br>
+                        Implementation challenges<br>
+                        <small>• 15% cost reduction<br>• Limited automation</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Competitor Intelligence -->
+        <div class="panel">
+            <h2>🎯 Competitive Landscape</h2>
+            <div class="competitor-list">
+                <div class="competitor">
+                    <strong>Competitor A</strong><br>
+                    <small>Traditional ERP</small>
+                </div>
+                <div class="competitor">
+                    <strong>Competitor B</strong><br>
+                    <small>AI-First Approach</small>
+                </div>
+                <div class="competitor">
+                    <strong>Market Leader</strong><br>
+                    <small>Integrated Platform</small>
+                </div>
+                <div class="competitor">
+                    <strong>New Entrant</strong><br>
+                    <small>Disruptive Tech</small>
+                </div>
+            </div>
+            <div style="margin-top: 20px;">
+                <strong>Market Position Analysis:</strong><br>
+                • Current market share impact<br>
+                • Technology differentiation gaps<br>
+                • Competitive response timeline
+            </div>
+        </div>
+        
+        <!-- Strategic Notes -->
+        <div class="panel">
+            <h2>📝 Strategic Fragments Analysis</h2>
+            <div style="line-height: 1.6;">
+                <strong>Key Discussion Points:</strong><br><br>
+                
+                <strong>Implementation Priority:</strong><br>
+                • AI Core → ERP → RPA sequence<br>
+                • Phased rollout approach<br>
+                • Risk mitigation at each stage<br><br>
+                
+                <strong>Resource Allocation:</strong><br>
+                • Technical team scaling<br>
+                • Infrastructure investment<br>
+                • Training and change management<br><br>
+                
+                <strong>Success Metrics:</strong><br>
+                • Cost reduction targets<br>
+                • Automation percentage<br>
+                • Time-to-value measurement<br><br>
+                
+                <strong>Risk Factors:</strong><br>
+                • Technical integration complexity<br>
+                • Market timing concerns<br>
+                • Competitive response speed
+            </div>
+        </div>
+    </div>
+    
+    <div style="text-align: center; margin-top: 30px; padding-top: 20px; border-top: 1px solid #333; color: #666;">
+        Strategic Analysis Dashboard • Reconstructed from Internal Discussion Fragments<br>
+        <small>Generated from OCR transcript analysis • Confidential Strategic Planning</small>
+    </div>
+</div>
+```
+
+</body>
+</html>
